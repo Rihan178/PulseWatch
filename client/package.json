@@ -1,4 +1,7 @@
 {
+  "engines":{
+    "node":"v28.18.0"
+  }, 
   "name": "api-health-monitor-client",
   "version": "1.0.0",
   "private": true,
