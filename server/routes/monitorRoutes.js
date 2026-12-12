@@ -1,0 +1,2 @@
+import {Router} from 'express';import {protect} from '../middleware/auth.js';import {listMonitors,createMonitor,getMonitor,runCheck,deleteMonitor} from '../controllers/monitorController.js';
+const router=Router();router.use(protect);router.route('/').get(listMonitors).post(createMonitor);router.get('/:id',getMonitor);router.post('/:id/check',runCheck);router.delete('/:id',deleteMonitor);export default router;
