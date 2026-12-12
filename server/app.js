@@ -29,4 +29,11 @@ app.get('*',(req,res,next)=>{
 });
 app.use(notFound);
 app.use(errorHandler);
-const port=process.env.PORT||5000;connectDB().then(()=>{startScheduler();app.listen(port,()=>console.log(`API server listening on ${port}`))}).catch(err=>{console.error(err);process.exit(1)});
+const port=process.env.PORT||5000;
+app.listen(port,'0.0.0.0',async()=>{console.log(`API server listening on ${port}`)
+try{
+    await connectDB();
+    startScheduler();
+}catch(err){console.error('menogoDB connection falid:',err.message);
+    }
+});
